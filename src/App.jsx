@@ -1,20 +1,49 @@
-export default function App() {
+import { createBrowserRouter, RouterProvider } from 'react-router-dom';
+
+// Import Components
+import Layout from './components/Layout';
+import Home from './views/Home';
+import User from './views/user';
+import Admin from './views/admin';
+import Owner from './views/owner';
+import { EmployeeProvider } from './data/EmployeeContext';
+
+// กำหนด Routes ทั้งหมด
+const router = createBrowserRouter([
+  {
+    path: '/',
+    // Layout Component ถูกใช้เป็น Parent Route
+    element: <Layout />,
+    children: [
+      {
+        index: true,
+        element: <Home />,
+      },
+      {
+        path: 'user',
+        element: <User />,
+      },
+      {
+        path: 'admin',
+        element: <Admin />,
+      },
+      {
+        path: 'owner',
+        element: <Owner />,
+      },
+    ],
+  },
+]);
+
+function App() {
+  // หุ้ม RouterProvider ด้วย EmployeeProvider **
+  // ทำให้ทุก Component ภายใน (Layout, Home, User, Admin, Owner) 
+  // สามารถใช้ useEmployeeContext() เพื่อเข้าถึง State พนักงานได้
   return (
-    <div className="min-h-screen flex justify-center bg-blue-950">
-      <div className="p-6 gap-y-6 flex flex-col justify-start w-[80%] lg:w-[70%]">
-        <h1 className="w-full p-6 bg-amber-100 font-extrabold">
-          React App Starter
-        </h1>
-        <section className="w-full p-5 bg-amber-100 flex">
-          <ul className="list-inside list-disc flex-1">
-            <span className="font-semibold">Tech Stack:</span>
-            <li>Vite</li>
-            <li>React</li>
-            <li>JavaScript</li>
-            <li>Tailwind</li>
-          </ul>
-        </section>
-      </div>
-    </div>
+    <EmployeeProvider>
+      <RouterProvider router={router} />
+    </EmployeeProvider>
   );
 }
+
+export default App;
